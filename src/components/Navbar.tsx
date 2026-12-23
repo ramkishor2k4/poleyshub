@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, MapPin, Plus, Search, ShieldCheck, X } from 'lucide-react';
+import { MapPin, Plus, Search, ShieldCheck, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { useDirectory } from '../store/useDirectoryStore';
 import { ModeToggle } from './ModeToggle';
@@ -26,12 +26,11 @@ export const Navbar: React.FC = () => {
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm mode-transition"
-            style={{ backgroundColor: mode === 'investor' ? '#1E3A5F' : '#0F766E' }}
-          >
-            <Building2 className="h-5 w-5" />
-          </div>
+          <img
+            src="/images/logo.jpg"
+            alt={`${SITE_CONFIG.brandName} logo`}
+            className="h-11 w-11 shrink-0 rounded-xl border border-[#E6E4DD] object-cover shadow-sm"
+          />
           <div className="leading-tight">
             <div className="flex items-center gap-2">
               <span className="font-display text-lg font-extrabold tracking-tight text-[#18181B]">
