@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-canvas: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0EFE9;
+  --border-hairline: #E6E4DD;
+  --ink-primary: #18181B;
+  --ink-secondary: #52525B;
+  --ink-muted: #71717A;
+
+  /* Default Visitor mode accent */
+  --mode-accent: #0F766E;
+  --mode-accent-hover: #0D615B;
+  --mode-accent-soft: #E6F4F1;
+  --mode-accent-ring: rgba(15, 118, 110, 0.22);
+  --mode-accent-ink: #0B524C;
+  --mode-secondary: #14B8A6;
+}
+
+[data-mode="investor"] {
+  --mode-accent: #B45309;
+  --mode-accent-hover: #92400E;
+  --mode-accent-soft: #FEF3C7;
+  --mode-accent-ring: rgba(180, 83, 9, 0.24);
+  --mode-accent-ink: #78350F;
+  --mode-secondary: #1E3A5F;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-transition {
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+/* Soft subtle scrollbars for split explorer */
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: #D6D3CB;
+  border-radius: 999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8B4AA;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: slideInRight 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bottomSheetUp {
+  from {
+    transform: translateY(48px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-bottom-up {
+  animation: bottomSheetUp 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalPop {
+  from {
+    transform: translateY(12px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-modal-in {
+  animation: modalPop 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out forwards;
+}
